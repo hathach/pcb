@@ -5,11 +5,10 @@ breakout_1x20 -> stock PinSocket_1x20_P2.54mm_Vertical (THT, PIN-1-ANCHORED
 -- unlike the SMD_Pin1Left variant it replaces, which anchored at the row's
 geometric centre), hdr_1x02/hdr_1x03 -> stock PinHeader_1x0N_P2.54mm_Vertical
 (THT, also pin-1-anchored). Every coordinate below was re-derived from the
-*actual* on-board courtyard/pad geometry (queried via pcbnew, not guessed) --
-see .superpowers/sdd/task-14g-report.md for the derivation. Coordinates for
-parts whose footprint did NOT change and whose position does not depend on
-PICO's own pad grid (Rt1-5 excepted -- see below) are carried over unchanged
-from Task 14e's SMD-era table.
+*actual* on-board courtyard/pad geometry (queried via pcbnew, not guessed).
+Coordinates for parts whose footprint did NOT change and whose position does
+not depend on PICO's own pad grid (Rt1-5 excepted -- see below) are carried
+over unchanged from Task 14e's SMD-era table.
 
 POS: dict[ref -> (x_mm, y_mm, rotation_deg)] for every PARTS ref except PICO
 (placed by build_board.py's `_place_pico`); MH1-4 are placed by
@@ -33,7 +32,7 @@ Task 14e sized this budget around) + a 5.22mm gap (49.645..54.865) that now
 comfortably fits the relocated JP2/JP3 guard jumpers (rot=90, 3.63mm tall)
 plus the "unplug while tracing" silk text + the debug row's existing 54.865+
 courtyard (J3/J6, unchanged, still at y=59.2). THT shrinks J1B enough that
-the JP2/JP3-in-the-gap placement Task 14e's report ruled out for the fat SMD
+the JP2/JP3-in-the-gap placement Task 14e ruled out for the fat SMD
 footprint fits again. Board width unchanged at 92mm, under the 100mm JLC
 tier.
 
@@ -44,8 +43,7 @@ own lane constants against these coordinates):
     verified these already sit at EXACTLY the new THT PICO pad-grid X
     columns for pads 2/4/5/6/7 (0.00mm error) with the same "hard against"
     Y gap (~0.24mm from PICO's new courtyard bottom) as before. These
-    coordinates were never touched by the SMD detour (Task 14e's own report:
-    "Rt1-5 unchanged, hard against PICO") -- they were designed against this
+    coordinates were never touched by the SMD detour -- they were designed against this
     exact THT grid back in Task 12 and are simply correct again now that
     PICO is THT once more.
   - J1B/J2B: the reverted breakout footprint anchors at PIN 1, not the row
@@ -82,14 +80,13 @@ own lane constants against these coordinates):
     at y=52.255 (vertically centred in the gap, 0.795mm clear of J1B above
     and the debug row below). Straight-line guard-trace runs collapse from
     the SMD-era's 42-50mm (JP2/JP3 relocated east of J1B's row-end, per Task
-    14e's report) down to ~11.4mm (JP2) / ~11.9mm (JP3) -- see the gate
-    report for the exact figures.
+    14e) down to ~11.4mm (JP2) / ~11.9mm (JP3).
   - Debug row (J3/J6/J7, plus a second JST-SH DEBUG connector later removed
     in Task 14i leaving its slot empty): UNCHANGED (footprint untouched,
     not PICO-grid-dependent) -- still >=10mm courtyard-to-courtyard,
     y=59.2. J3 x=14.89
     keeps the PICO-pad-"2" -> J3-pad-12 span well under the 30mm hard limit
-    (recomputed for the new PICO pad "2" position -- see the gate report).
+    (recomputed for the new PICO pad "2" position).
     SW1/C_NRESET unchanged.
   - Top peripherals (JP1/JP4/J8/J_STEMMA/LED pairs/R_NVD/J_UART) live in
     y<=13.6 (above J2B's new courtyard top). J8/J_STEMMA (true cable
@@ -317,8 +314,7 @@ POS: dict[str, tuple[float, float, float]] = {
     "D_VSYS": (4.9, 18.905, 0),
 
     # C_P3V3_1: NOT in the PICO/J2B row gap near pin 36 -- three problems
-    # ruled that whole corridor out (task-18-report.md has the full
-    # bisection): (a) centred on P3V3's own column (x=12.375, rot=90)
+    # ruled that whole corridor out: (a) centred on P3V3's own column (x=12.375, rot=90)
     # shorted the GND pad against that 0.5mm track; (b) offset to
     # x=13.575 (rot=0) needed a tap crossing GP28/AREF's own breakout
     # columns; (c) even after fixing (a)/(b), DRC-caught a *zone*
@@ -355,7 +351,7 @@ POS: dict[str, tuple[float, float, float]] = {
     # (67.5,39.2) collided with HOST_VBUS_EN's own track (runs right
     # through x=67.0, y=39.15-39.85, DRC-caught). Relocated south/east of
     # U_HSW/R_HVEN_PD's courtyards and clear of a GND stitching via at
-    # (70,38) -- verified via a full corridor survey (task-18-report.md).
+    # (70,38) -- verified via a full corridor survey.
     # A short jog (see route_trace.py) reaches the HOST_5V_IN spine's own
     # end point at (67.300,37.250).
     "C_HSW_IN": (68.5, 41.0, 0),
@@ -399,8 +395,8 @@ REF_THICK_MM = 0.15
 REF_SILK_CLEARANCE_MM = 0.15  # project's own board silk clearance rule is 0
 REF_EDGE_MARGIN_MM = 0.4  # keep ref text well clear of Edge.Cuts
 
-# Task 16b: the one genuinely crowded region on the board (per the task-16
-# report's "6/52 refs >3mm from their own courtyard" finding) -- the Rt
+# Task 16b: the one genuinely crowded region on the board (6/52 refs
+# were >3mm from their own courtyard) -- the Rt
 # source-resistor row wedged hard against PICO/J1B, plus its two
 # neighbouring two-part clusters that share the same tight real estate
 # (R_LED_PWR/LED_PWR in the top-left corner, R_NVD_T/R_NVD_B east of
@@ -483,7 +479,7 @@ def add_board_id_silk(board) -> None:
 # below was hand-placed against real pad/courtyard/existing-silk geometry
 # (queried via pcbnew, same discipline as the POS table) in the open silk
 # real estate immediately around each connector, then verified by a full
-# DRC pass (see task-16-report.md) -- not eyeballed. `H`/`L`/`R` = KiCad's
+# DRC pass -- not eyeballed. `H`/`L`/`R` = KiCad's
 # CENTER/LEFT/RIGHT text justify (position = the justified anchor point,
 # not a bounding-box corner). Called *before* `place_refs` so the refdes
 # search (which already treats existing F.SilkS board text as an obstacle)
@@ -537,8 +533,8 @@ FUNC_LABELS: list[tuple[str, float, float, int]] = [
     ("D-", 61.675, 25.5, 0),        # TP2
     ("G", 69.3, 25.4, 0),           # TP3
     # Task 18 pre-fab review: SW1/SW_USER had only a bare refdes, no
-    # function label. Placed in verified-clear open bands (see
-    # task-18-report.md) -- RESET north of SW1, between D_J9_BUSPWR
+    # function label. Placed in verified-clear open bands --
+    # RESET north of SW1, between D_J9_BUSPWR
     # (bottom 51.695) and C_NRESET (top 54.89); USER north of SW_USER, in
     # the open strip along the top board edge.
     # "RESET" moved west: the old (79.06,53.0) spot now collides with
@@ -680,7 +676,7 @@ def place_refs(board) -> None:
     short in the near-perpendicular directions, long only along the
     diagonals, same as a human eyeballing "just outside this box" would
     place it. If no direction/distance in the ladder is collision-free
-    (should not happen in practice -- see the report), the ref is hidden
+    (should not happen in practice), the ref is hidden
     (`SetVisible(False)`) rather than exiled across the board.
 
     Task 16b fix: refs used to be processed in plain alphabetical order, so
@@ -689,7 +685,7 @@ def place_refs(board) -> None:
     nearest free spot even when it had many equally-good alternatives,
     pushing a later, equally- or more-constrained ref further out once its
     neighbours were already obstacles (6/52 refs ended up >3mm from their
-    own courtyard -- see task-16 report). The search itself is unchanged;
+    own courtyard). The search itself is unchanged;
     only the processing order changes, and only for that known corridor:
     `_CROWDED_CLUSTER` (the Rt row + its two neighbouring clusters) is
     placed first -- ordered worst-static-crowding-first via the same ray

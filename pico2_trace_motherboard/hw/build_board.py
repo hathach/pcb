@@ -149,8 +149,8 @@ def _set_net_classes(b) -> None:
     nc("Power", 0.5, 0.2)
     nc("Trace", 0.3, 0.25)
     # J9_VBUS added Task 14b: same 5V-rail-adjacent USB VBUS class as
-    # HOST_VBUS/VBUS_NET (Task 14's report flagged this net as missing from
-    # the pattern list). SetNetclassPatternAssignment is additive -- it
+    # HOST_VBUS/VBUS_NET (Task 14 flagged this net as missing from the
+    # pattern list). SetNetclassPatternAssignment is additive -- it
     # doesn't clear route_trace.py's later VBUS_SEL/HOST_5V_IN assignments.
     for n in ["GND", "VBUS_NET", "V5_JTRACE", "VSYS", "P3V3", "HOST_VBUS", "J9_VBUS"]:
         ns.SetNetclassPatternAssignment(n, "Power")
@@ -323,7 +323,7 @@ def _clear_antenna_keepout(b) -> None:
     lifts the module ~8.5mm off the PCB, so the zone's real-world rationale
     (RF keepout under an antenna trace) does not apply here. It sits
     squarely in the board's centre and blocked routing for ~14 low-speed
-    nets (task-14f-report.md). Per explicit user authorization, clear the
+    nets. Per explicit user authorization, clear the
     three restriction flags so routing/pour may use the area -- the zone
     itself is left in place (not removed) as documentation: deleting a
     footprint-owned zone is a documented pcbnew-9.0.2 corruption trigger

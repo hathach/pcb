@@ -66,7 +66,8 @@ change:
    `endpoint_off_grid`.
 4. GND-pour union-find gate: ring-sampled (radius+0.45 mm) over vias +
    tracks + pads edge classes, must be exactly 1 component. (Inline pcbnew
-   script — the method is recorded in `.superpowers/sdd/progress.md`; DRC's
+   script — `hw/pour.py` has the pcbnew calls in its docstring and the method
+   in the `_GND_STUBS` and `_STITCH_VIAS_FRAGMENT_FIX` comments; DRC's
    `unconnected_items == 0` is the first-line check, the union-find catches
    pad-less orphan islands DRC can miss.)
 

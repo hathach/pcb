@@ -30,11 +30,11 @@ the pour carries it. This adds:
     trace-corridor bbox (x[4.035,20.605] y[40.89,57.25]) kept OUTSIDE it
     (perimeter, not interior -- the corridor's own bottom reference must
     stay unbroken), plus a board-wide spread, plus per-fragment fixes
-    (every zone island not already touching a via/THT pad -- see
-    `python3 -m hw.pour --fill` + task-15-report.md for how these were
-    found: `ZONE.GetFilledPolysList()` outline-by-outline, skip the
-    largest per layer, `SHAPE_LINE_CHAIN.PointInside()` to place a via
-    inside each remainder).
+    (every zone island not already touching a via/THT pad, found after
+    `python3 -m hw.pour --fill`: `ZONE.GetFilledPolysList()`
+    outline-by-outline, skip the largest per layer,
+    `SHAPE_LINE_CHAIN.PointInside()` to place a via inside each
+    remainder).
 
 Fill gotcha (verified, see PLAN.md's "Verified environment facts"):
 `ZONE_FILLER(b).Fill()` segfaults on an in-memory-mutated board -- only
@@ -187,8 +187,7 @@ _GND_STUBS = [
     # plated PADS union everything they touch, bridging layers too) found
     # this as the remaining gap -- "every island has a via" is NOT the
     # same test; an island can have a via and still be isolated if that
-    # via's other-layer landing spot is itself isolated. See
-    # task-18-report.md's "Correct future check" section.
+    # via's other-layer landing spot is itself isolated.
     #
     # Direct paths all failed DRC clearance (checked programmatically,
     # not by eye, against every non-GND track/via/pad on the crossed
@@ -343,7 +342,7 @@ _STITCH_VIAS_PAD_ESCAPE = [
     # Task 18: the two transition vias for the B.16<->B.15 bridge stub
     # above (F.Cu<->B.Cu at each end) -- clearance verified
     # programmatically against every non-GND track/via/pad on both
-    # layers before placing (task-18-report.md).
+    # layers before placing.
     (52.0, 15.0), (49.205, 16.9),
 ]
 

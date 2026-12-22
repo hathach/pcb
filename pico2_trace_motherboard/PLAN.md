@@ -1,7 +1,5 @@
 # Pico 2 Trace Motherboard — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Produce a manufacturable KiCad 9 project (schematic + 2-layer PCB, DRC-clean, with gerbers/BOM/bring-up note) for the Pico 2 SWD+ETM trace motherboard specified in `DESIGN.md`.
 
 **Architecture:** Connectivity is authored **once** as a Python single-source-of-truth (`hw/netlist.py`: a parts table + a nets table transcribed from `DESIGN.md`). That model (a) drives `pcbnew` scripting to instantiate footprints, nets, board outline, stackup, net classes, placement, the SI-critical routing, and the ground pour, and (b) emits a KiCad `.net` netlist used for ERC/BOM cross-checks and to draw the schematic. Verification is by `kicad-cli sch erc`, `kicad-cli pcb drc --format json` (parsed in Python — never grep stdout), and Python assertions over the model/board. The visual schematic is drawn in eeschema from the netlist + the Adafruit reference schematics; Task 1 first attempts to automate it via SKiDL's `KICAD9` target in a venv, and if that yields a KiCad-9-clean schematic it supersedes the manual draw.

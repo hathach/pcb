@@ -48,8 +48,8 @@ def test_trace_nets():
 
 
 def test_usb_nets():
-    # NOTE: two adjustments to the brief's snippet (authorized, see task-6
-    # report): (a) the committed U_HSW Part uses logical pin name "FLG" for
+    # NOTE: two adjustments to the brief's snippet (authorized):
+    # (a) the committed U_HSW Part uses logical pin name "FLG" for
     # the fault/flag pin (not "OC" -- "OC" only appears in a datasheet-pin
     # comment); (b) the TP1 line is simplified to a plain membership assert.
     from hw.netlist import net_pins, series_between, divider_ratio, _PICO_GPIO_PAD

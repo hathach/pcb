@@ -14,7 +14,7 @@ Routes, on the board saved by `hw/build_board.py --place`:
     run of the five, ~17.7mm); Rt2-5 deliberately jog the OTHER way (a
     "wrong-way" detour) to burn extra length and close most of the
     natural spread; a length-matching meander (see `_meander`) tops each
-    up to Rt1's length exactly (spread ~0.0mm, see task-13-report.md).
+    up to Rt1's length exactly (spread ~0.0mm).
     Each net's GP-segment jog direction is the OPPOSITE of its own TDx
     jog, so the two paths -- which share the ~1mm y-band between Rt's
     two pads -- diverge instead of crossing.
@@ -75,7 +75,7 @@ _GP_JOG_MM = 0.72         # clears Rt's own sibling pad (half-width 0.32mm +
                           # 0.25mm Trace clearance + 0.1mm half of a *0.2mm*
                           # GP track = 0.67mm min) *and* stays clear of the
                           # neighboring Rt's TDx lane-jog 1.27mm away (needs
-                          # <=0.77mm) -- see task-13-report.md "GP jog width"
+                          # <=0.77mm)
 _GP_WIDTH_MM = 0.2        # GP segments (the short pre-termination stub, not
                           # the length-gated Rt->J3 run) are necked to
                           # Default width -- 0.3mm leaves *no* room between
@@ -99,7 +99,7 @@ _J1B_CLEAR_MARGIN_MM = 0.35   # below J1B pads' bottom edge before turning
 # with by far the largest lane->dest dx, starts deepest/latest; TD3, with
 # almost no dx, starts shallowest/earliest) -- this keeps the 5 converging
 # 45-degree-ish polylines strictly ordered (source lane order == dest pad
-# order, preserved throughout, per task-13-report.md "final convergence")
+# order, preserved throughout)
 # so none of them cross each other.
 _CONV_START_OFFSETS_MM = [0.65, 1.25, 1.85, 2.45, 3.05]
 _ROW_SAFE_MARGIN_MM = 0.4  # above J3's pad-row top edge: every net's
@@ -731,12 +731,12 @@ def _route_internal_ties(board):
 # J10 (new SWD dupont header). Builds on the now-cleared "Antenna Copper Keep
 # Out" rule area (hw/build_board.py's _clear_antenna_keepout) -- the open
 # rectangle between PICO's two THT rows (row1 y=40.89, row2 y=23.11) is now
-# usable as a crossing corridor. See task-14h-report.md for the derivation
-# (row1 pad n and row2 pad (41-n) share the same X column -- the two rows,
+# usable as a crossing corridor.
+# Row1 pad n and row2 pad (41-n) share the same X column -- the two rows,
 # plus J1B's row (y=47.8) and J2B's row (y=15.6), are all pin-aligned since
 # J1B/J2B tie 1:1 to PICO -- a track jogged to the gap between two adjacent
 # PICO columns clears the corresponding pad in EVERY one of those four rows
-# at once).
+# at once.
 # ============================================================================
 
 # --- Simple local ties: both pads already close together, no PICO-row
@@ -951,7 +951,7 @@ def _route_i2c0_stemma_bcu(board):
 def _route_pico_no_jog(board):
     """PICO-direct nets whose destination sits on the *same side* of the
     row they break out from (never needs to cross the opposite row's own
-    pad-Y) -- see task-14h-report.md's "no opposite-row jog" list.
+    pad-Y).
 
     Two hazards recur through this whole function and drive the F_Cu/
     B_Cu choice per net:
@@ -1249,8 +1249,7 @@ def _route_pico_no_jog(board):
 
 def _route_pico_row_jog(board):
     """PICO-direct nets whose destination is on the OPPOSITE side of the
-    row they break out from -- must cross the other row's own pad-Y (see
-    task-14h-report.md's "needs opposite-row jog" list).
+    row they break out from -- must cross the other row's own pad-Y.
 
     F_Cu almost throughout -- NOT the all-B_Cu design tried first: two
     nets sharing a PICO column (e.g. GP18/row2 and UART0_RX/row1 both
@@ -2451,8 +2450,7 @@ def _route_decoupling(board):
     same-net 3-way junction.
 
     All three GND pads are left for the pour (established project
-    convention -- GND is never individually traced, see
-    task-15-report.md).
+    convention -- GND is never individually traced).
     """
     ni_p3v3 = _net(board, "P3V3")
     w_p3v3 = _class_width(board, "P3V3")
@@ -2498,8 +2496,8 @@ def _route_decoupling(board):
 
 def _widen_vbus_net(board):
     """Task 15a: VBUS_NET was left at Default width (0.2mm) over two legs
-    Task 14i's power-trace widening pass (see its docstring above, and
-    task-14i-report.md) never touched: the whole PICO.40->JP1.3 leg (a
+    Task 14i's power-trace widening pass (see its docstring above)
+    never touched: the whole PICO.40->JP1.3 leg (a
     separate function, `_route_pico_no_jog`) and the x=33.965 vertical's
     full 13.2mm span in `_route_final_long_runs` (deliberately left
     narrow there, unsplit). Task 14i's rationale treated VBUS_NET as only
@@ -2512,7 +2510,7 @@ def _widen_vbus_net(board):
     rows (J1B's row, y=47.8, and PICO's row1, y=40.89) into narrow-at-
     crossing/wide-elsewhere bands, +-0.6mm half-width -- the same margin
     already proven for J2B_HOP/ROW1_HOP (a via's own clearance need,
-    conservative for a bare track). DRC-verified clean (task-15-report.md).
+    conservative for a bare track). DRC-verified clean.
     The J8 final-drop neck and the four already-established via/row
     crossing neck bands (ROW2_HOP, J2B_HOP, V5J_NECK_MM, SEL_HOP_NECK_MM)
     are untouched -- still genuine clearance-forced pinch points, same
@@ -2675,14 +2673,7 @@ def _widen_v5_jtrace(board):
 
 
 def main():
-    """Task 14f scope actually completed: trace bundle, guard nets, the
-    SWD/NRESET/P3V3(VTref) tree, breakout stubs, and internal ties -- all
-    DRC-clean (see .superpowers/sdd/task-14f-report.md). The rest of
-    Task 14f's non-GND nets (power tree, USB legs, dividers, misc GPIO --
-    65 pad-pairs) were attempted but not brought to a DRC-clean state in
-    the time available and are intentionally NOT included here; see that
-    report for the exact remaining pairs and lessons for a follow-up
-    pass. GND stays unrouted throughout for Task 15's pour."""
+    """Route the non-GND nets. GND stays unrouted for the pour (hw/pour.py)."""
     b = pcbnew.LoadBoard(BOARD_FILE)
     assert b is not None, f"LoadBoard({BOARD_FILE!r}) returned None"
 

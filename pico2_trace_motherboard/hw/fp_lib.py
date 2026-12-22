@@ -30,9 +30,8 @@ FP = {
     #     NOTE: this footprint anchors at pin 1, unlike the SMD
     #     "_SMD_Pin1Left" variant it replaces, which anchored at the row's
     #     geometric centre -- hw/place.py's J1B/J2B coordinates were
-    #     re-derived from probed pad positions accordingly (see the Task
-    #     14e report for the 22-26mm misalignment bug that exact anchor
-    #     mismatch caused once before).
+    #     re-derived from probed pad positions accordingly (that exact
+    #     anchor mismatch caused a 22-26mm misalignment bug in Task 14e).
     #   - hdr_1x02/hdr_1x03/hdr_1x06 -> stock "PinHeader_1x0N_P2.54mm_
     #     Vertical" (THT; hdr_1x06 still has no PARTS consumer, kept for
     #     forward consistency).
