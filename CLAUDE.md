@@ -1,7 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 # PCB Projects — Agent Instructions
 
 This tree is the home for hathach's PCB designs — a **monorepo,
