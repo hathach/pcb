@@ -30,10 +30,10 @@ live in `lib/pcb.pretty/`.
 Pico 2 SWD+ETM trace carrier + TinyUSB dev/test bench. RP2350, 2-layer
 92×64 mm. **Ordered:** JLCPCB `W2026073018593887` (2026-07-30, 5 PCB /
 2 assembled, $81.27, both USB ports Type-C C165948). Fab provenance:
-`fab/MANIFEST.txt`. Bring-up when boards arrive: `docs/BRINGUP.md`
-(first-power checklist, GP27 VBUS-detect ≥2 V threshold note, trace ladder
-48→80→120→150 MHz core; RP2350 TPIU is DDR at clk_sys/2, J-Trace V2 tops
-out at 150 MHz TRACECLK ⇒ 300 MHz core practical max).
+`fab/MANIFEST.txt`. Brought up on the assembled board (2026-08-21):
+`docs/BRINGUP.md` (first-power checklist, GP27 VBUS-detect ≥2 V threshold
+note, measured trace results and TRACECLK ceiling; RP2350 TPIU is DDR at
+clk_sys/2).
 
 ### Architecture — netlist-driven KiCad (reuse for new boards)
 
