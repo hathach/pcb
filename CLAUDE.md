@@ -20,7 +20,7 @@ live in `lib/pcb.pretty/`.
   (their Eagle libs sit beside it). Reuse their sub-circuits when a similar
   circuit exists.
 - **Verify from primary sources:** datasheets/reference manuals live in the
-  Calibre library at `~/Documents/calibre-library` — check there before
+  Calibre library — look them up with the `read-doc` skill before
   asserting pinouts, register facts, or connector pinouts from memory.
 - **Markdown tables:** always align columns in the raw source
   (`tools/align_md_tables.py`).
